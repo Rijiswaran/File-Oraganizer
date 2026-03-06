@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}
+File Organizer
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+  <div class="col-sm-6" id="main">
+<h3 style="color:black;text-shadow:0 0 10px rgb(230, 109, 4)">File Orga<span style="color: #a40300;font-weight:500">naizer</span>!</h3>
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <!-- FOLDER UPLOAD -->
+
+  <label><strong>Select Folder:</strong></label><br>
+  <input type="file" name="files" webkitdirectory directory multiple required>
+  <br><br>
+
+  <!-- ZIP NAME-->
+  <label style="font-weight:400">Zip file name:</label><br>
+  <input type="text" name="zip_name" placeholder="organized_files" class="get">
+  <br><br>
+
+  <!-- FOLDERS -->
+  <div  class="check">
+    <div  class="box"> <input type="checkbox" class="folder" name="folders" value="Images"> <br>
+      <input type="checkbox" class="folder" name="folders" value="Documents"> <br>
+      <input type="checkbox" class="folder" name="folders" value="Videos"> <br>
+      <input type="checkbox" class="folder" name="folders" value="Music"> <br>
+      <input type="checkbox" id="selectAll" onclick=toggleAll()> <br>
+    </div>
+    <div class="box" id="checktext">
+      <p>Images</p>
+      <p>Documents</p>
+      <p>Videos</p>
+      <p>Musics</p>
+      <p>Select All</p>
+
+    </div>
+  </div>
+  <br>
+
+  <!-- CUSTOM ORGANIZE -->
+  <h4>Cus<span style="color: #a40300;text-shadow:0 0 5px #dd7200;font-weight:500">tom Organ</span>izer</h4>
+  <input type="text" name="keywords[]" placeholder="keyword (eg: java)" class="get">
+  <input type="text" name="custom_folder[]" placeholder="folder name" class="get">
+  <br><br>
+
+  <button type="submit" class="orgbtn">Organize & Download ZIP</button>
+
+</form>
+</div>
+</div>
+
+
+<script>
+  function toggleAll() {
+    const checked = document.getElementById("selectAll").checked;
+    document.querySelectorAll(".folder").forEach((cb) => (cb.checked = checked));
+  }
+
+
+  function addRule() {
+    const div = document.createElement("div");
+    div.className = "row g-2 align-items-center rule mb-2";
+    div.innerHTML = `
+     <div class='col-md-5'>
+        <input type='text' class='form-control' name='keywords[]' placeholder='keyword (eg: invoice)'>
+     </div>
+     <div class='col-md-5'>
+        <input type='text' class='form-control' name='custom_folder[]' placeholder='Folder name (eg: Accounts)'>
+     </div>
+     <div class='col-md-2 text-end'>
+        <button type='button' class='btn btn-outline-danger btn-sm' onclick='removeRule(this)'>
+        Remove
+        </button>
+     </div>
+     `;
+    document.getElementById("customRules").appendchild(div);
+  }
+
+  function removeRule(btn) {
+    btn.closed(".rule").remove();
+  }
+
+
+</script>
+{% endblock %}
+
+{% comment %} {% extends 'base.html' %}
+
+{% block title %}
+File Organizer
+{% endblock %}
+
+{% block content %}
+
+<h3>File Organizer</h3>
+
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <!-- FOLDER UPLOAD -->
+  <label><strong>Select Folder:</strong></label><br>
+  <input type="file" name="files" webkitdirectory directory multiple required>
+  <br><br>
+
+  <!-- ZIP NAME-->
+  <label>Zip file name:</label><br>
+  <input type="text" name="zip_name" placeholder="organized_files">
+  <br><br>
+
+  <!-- FOLDERS -->
+  <input type="checkbox" class="folder" name="folders" value="Images"> Images <br>
+  <input type="checkbox" class="folder" name="folders" value="Documents"> Documents <br>
+  <input type="checkbox" class="folder" name="folders" value="Videos"> Videos <br>
+  <input type="checkbox" class="folder" name="folders" value="Music"> Music <br>
+  <input type="checkbox" id="selectAll" onclick="toggleAll()"> Select All <br>
+  <br>
+
+  <!-- CUSTOM ORGANIZE -->
+  <h4>Custom Organizer</h4>
+  <div id="customRules">
+    <div class="row g-2 align-items-center rule mb-2">
+      <div class='col-md-5'>
+        <input type='text' class='form-control' name='keywords[]' placeholder='keyword (eg: java)'>
+      </div>
+      <div class='col-md-5'>
+        <input type='text' class='form-control' name='custom_folder[]' placeholder='folder name'>
+      </div>
+      <div class='col-md-2 text-end'>
+        <button type='button' class='btn btn-outline-danger btn-sm' onclick='removeRule(this)'>Remove</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" onclick="addRule()">Add Rule</button>
+  <br><br>
+
+  <button type="submit">Organize & Download ZIP</button>
+</form>
+
+<script>
+  function toggleAll() {
+    const checked = document.getElementById("selectAll").checked;
+    document.querySelectorAll(".folder").forEach(cb => cb.checked = checked);
+  }
+
+  function addRule() {
+    const div = document.createElement("div");
+    div.className = "row g-2 align-items-center rule mb-2";
+    div.innerHTML = `
+    <div class='col-md-5'>
+        <input type='text' class='form-control' name='keywords[]' placeholder='keyword (eg: invoice)'>
+    </div>
+    <div class='col-md-5'>
+        <input type='text' class='form-control' name='custom_folder[]' placeholder='Folder name (eg: Accounts)'>
+    </div>
+    <div class='col-md-2 text-end'>
+        <button type='button' class='btn btn-outline-danger btn-sm' onclick='removeRule(this)'>Remove</button>
+    </div>
+  `;
+    document.getElementById("customRules").appendChild(div);
+  }
+
+  function removeRule(btn) {
+    btn.closest(".rule").remove();
+  }
+</script>
+
+{% endblock %}
+
+{% endcomment %}
